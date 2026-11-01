@@ -25,6 +25,8 @@ pub const Provider = struct {
     id_prop: string = "id",
     logo: string,
     color: string,
+    picture: struct { ?string, ?string },
+    email: struct { ?string, ?string },
 
     pub fn real_id(self: Provider) string {
         if (std.mem.indexOfScalar(u8, self.id, ',')) |_| {
@@ -65,6 +67,8 @@ pub const providers = struct {
         .id_prop = "user_id",
         .logo = icon_url("amazon"),
         .color = "#FF9900",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
     pub var battle_net = Provider{
         .id = "battle.net",
@@ -75,7 +79,10 @@ pub const providers = struct {
         .name_prop = "battletag",
         .logo = icon_url("battle-dot-net"),
         .color = "#00AEFF",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
+    /// https://docs.discord.com/developers/resources/user#user-resource
     pub var discord = Provider{
         .id = "discord",
         .authorize_url = "https://discordapp.com/api/oauth2/authorize",
@@ -86,6 +93,8 @@ pub const providers = struct {
         .name_prefix = "@",
         .logo = icon_url("discord"),
         .color = "#7289DA",
+        .picture = .{ null, null }, //TODO
+        .email = .{ "email", "email" },
     };
     pub var facebook = Provider{
         .id = "facebook",
@@ -95,7 +104,11 @@ pub const providers = struct {
         .name_prop = "name",
         .logo = icon_url("facebook"),
         .color = "#1877F2",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
+    /// https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps
+    /// https://docs.github.com/en/rest/users/users
     pub var github = Provider{
         .id = "github",
         .authorize_url = "https://github.com/login/oauth/authorize",
@@ -106,6 +119,8 @@ pub const providers = struct {
         .name_prefix = "@",
         .logo = icon_url("github"),
         .color = "#181717",
+        .picture = .{ null, "avatar_url" },
+        .email = .{ "user:email", "email" },
     };
     pub var google = Provider{
         .id = "google",
@@ -116,6 +131,8 @@ pub const providers = struct {
         .name_prop = "name",
         .logo = icon_url("google"),
         .color = "#4285F4",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
     pub var microsoft = Provider{
         .id = "microsoft",
@@ -126,6 +143,8 @@ pub const providers = struct {
         .name_prop = "displayName",
         .logo = icon_url("microsoft"),
         .color = "#666666",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
     pub var reddit = Provider{
         .id = "reddit",
@@ -137,7 +156,10 @@ pub const providers = struct {
         .name_prefix = "u/",
         .logo = icon_url("reddit"),
         .color = "#FF4500",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
+    /// https://docs.railway.com/integrations/oauth
     pub var railway = Provider{
         .id = "railway",
         .authorize_url = "https://backboard.railway.com/oauth/auth",
@@ -148,30 +170,43 @@ pub const providers = struct {
         .name_prefix = "",
         .logo = icon_url("railway"),
         .color = "#0B0D0E",
+        .picture = .{ null, "picture" },
+        .email = .{ "email", "email" },
     };
 };
 
 pub const dynamic_providers = struct {
+    /// https://docs.gitea.com/development/oauth2-provider/
+    /// https://demo.gitea.com/api/swagger
     pub const _gitea = Provider{
         .id = "gitea",
         .authorize_url = "https://{[domain]s}/login/oauth/authorize",
         .token_url = "https://{[domain]s}/login/oauth/access_token",
         .me_url = "https://{[domain]s}/api/v1/user",
+        .scope = "read:user",
         .name_prop = "username",
         .name_prefix = "@",
         .logo = icon_url("gitea"),
         .color = "#609926",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
+    /// https://forgejo.org/docs/next/user/authentication/oauth2-provider/
+    /// https://next.forgejo.org/api/swagger
     pub const _forgejo = Provider{
         .id = "forgejo",
         .authorize_url = "https://{[domain]s}/login/oauth/authorize",
         .token_url = "https://{[domain]s}/login/oauth/access_token",
         .me_url = "https://{[domain]s}/api/v1/user",
+        .scope = "read:user",
         .name_prop = "username",
         .name_prefix = "@",
         .logo = icon_url("forgejo"),
         .color = "#FB923C",
+        .picture = .{ null, "avatar_url" },
+        .email = .{ null, "email" },
     };
+    /// https://docs.gitlab.com/integration/oauth_provider/
     pub const _gitlab = Provider{
         .id = "gitlab",
         .authorize_url = "https://{[domain]s}/oauth/authorize",
@@ -182,6 +217,8 @@ pub const dynamic_providers = struct {
         .name_prefix = "@",
         .logo = icon_url("gitlab"),
         .color = "#FCA121",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
     pub const _mastodon = Provider{
         .id = "mastodon",
@@ -193,6 +230,8 @@ pub const dynamic_providers = struct {
         .name_prefix = "@",
         .logo = icon_url("mastodon"),
         .color = "#3088D4",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
     pub const _pleroma = Provider{
         .id = "pleroma",
@@ -204,6 +243,8 @@ pub const dynamic_providers = struct {
         .name_prefix = "@",
         .logo = icon_url("pleroma"),
         .color = "#FBA457",
+        .picture = .{ null, null }, //TODO
+        .email = .{ null, null }, //TODO
     };
 };
 
@@ -237,6 +278,8 @@ pub fn providerById(alloc: std.mem.Allocator, name: string) !?Provider {
                 .id_prop = didp.id_prop,
                 .logo = didp.logo,
                 .color = didp.color,
+                .picture = didp.picture,
+                .email = didp.email,
             };
         }
     }
@@ -295,6 +338,8 @@ pub fn providerById(alloc: std.mem.Allocator, name: string) !?Provider {
             .id_prop = "sub",
             .logo = icon_url("openid"),
             .color = "#F78C40",
+            .picture = .{ null, "picture" },
+            .email = .{ "email", "email" },
         };
     }
     inline for (comptime extras.globalOption("oauth2_dynamic_providers", []const Provider) orelse &.{}) |didp| {
@@ -310,6 +355,8 @@ pub fn providerById(alloc: std.mem.Allocator, name: string) !?Provider {
                 .id_prop = didp.id_prop,
                 .logo = didp.logo,
                 .color = didp.color,
+                .picture = didp.picture,
+                .email = didp.email,
             };
         }
     }
@@ -329,6 +376,8 @@ pub fn Handlers(comptime T: type) type {
     return struct {
         const Self = @This();
         pub var clients: []Client = &.{};
+        pub const want_picture = T.want_picture;
+        pub const want_email = T.want_email;
 
         pub fn login(request: *http.ServerRequest, body_writer: anytype, alloc: std.mem.Allocator, query: url.SearchParams, request_headers: *const http.HeadersMap, response_status: *http.Status, response_headers: *http.HeadersMap) !void {
             if (query.get("with")) |with| {
@@ -432,11 +481,16 @@ fn loginOne(request: *http.ServerRequest, alloc: std.mem.Allocator, comptime T: 
         try response_headers.append("location", "/");
     } else {
         const idp = client.provider;
+        var scope: nio.AllocatingWriter = .init(alloc);
+        defer scope.deinit();
+        try scope.writeAll(idp.scope);
+        if (root.oa2.want_picture) if (idp.picture.@"0") |p| try scope.writevAll(&.{ " ", p });
+        if (root.oa2.want_email) if (idp.email.@"0") |p| try scope.writevAll(&.{ " ", p });
         var params = url.SearchParams.init(alloc);
         try params.append("client_id", client.id);
         try params.append("redirect_uri", try redirectUri(request_headers, alloc, callbackPath));
         try params.append("response_type", "code");
-        try params.append("scope", idp.scope);
+        try params.append("scope", scope.items);
         try params.append("duration", "temporary");
         try params.append("state", try std.mem.join(alloc, "|", &.{ idp.id, request_headers.find("referer") orelse "" })); // add referer to state
         const authurl = try std.mem.join(alloc, "?", &.{ idp.authorize_url, try params.encode() });
