@@ -2,13 +2,13 @@ MIT:
 = https://spdx.org/licenses/MIT
 - This
 - git https://git.nektro.net/lib/zig/sys/
+- git https://git.nektro.net/lib/zig/unicode-ucd/
 - git https://github.com/nektro/zig-extras
 - git https://github.com/nektro/zig-htmlentities
 - git https://github.com/nektro/zig-json
 - git https://github.com/nektro/zig-mime
 - git https://github.com/nektro/zig-time
 - git https://github.com/nektro/zig-tracer
-- git https://github.com/nektro/zig-unicode-ucd
 
 MPL-2.0:
 = https://spdx.org/licenses/MPL-2.0
