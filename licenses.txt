@@ -13,10 +13,10 @@ MIT:
 MPL-2.0:
 = https://spdx.org/licenses/MPL-2.0
 - git https://git.nektro.net/lib/zig/unicode-idna/
+- git https://git.nektro.net/lib/zig/whatwg-url/
 - git https://github.com/nektro/zig-intrusive-parser
 - git https://github.com/nektro/zig-net-http
 - git https://github.com/nektro/zig-net
 - git https://github.com/nektro/zig-nfs
 - git https://github.com/nektro/zig-nio
 - git https://github.com/nektro/zig-pek
-- git https://github.com/nektro/zig-whatwg-url
